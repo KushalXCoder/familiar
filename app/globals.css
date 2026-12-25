@@ -1,26 +1,72 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-container: var(--secondary-container);
+  --color-sage-surface: var(--sage-surface);
+  --color-on-sage-surface: var(--on-sage-surface);
+  --color-terracotta: var(--terracotta);
+  --color-low: var(--surface-container-low);
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline-variant: var(--outline-variant);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-instrument-serif);
+  --font-mono: var(--font-ibm-plex-mono);
+  --font-secondary: var(--font-pixelify-sans);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --animate-wordmark-drift: wordmark-drift 26s linear infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes wordmark-drift {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --background: #fcf9f4;
+  --foreground: #1c1c19;
+  --muted: #f6f3ee;
+  --muted-foreground: #414844;
+  --primary: #1b4332;
+  --primary-foreground: #ffffff;
+  --primary-container: #0e3727;
+  --secondary: #4b6453;
+  --secondary-foreground: #ffffff;
+  --secondary-container: #dde4de;
+  --sage-surface: #ebf3ec;
+  --on-sage-surface: #161d19;
+  --terracotta: #b85d43;
+  --surface: #fcf9f4;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #e5e2dd;
+  --on-surface-variant: #414844;
+  --outline-variant: #c1c8c2;
+  --border: #c1c8c2;
+  --ring: #1b4332;
+  --radius: 8px;
 }
