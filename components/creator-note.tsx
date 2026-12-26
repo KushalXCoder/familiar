@@ -2,17 +2,16 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { NotebookPen, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export function CreatorNote() {
   return (
     <Dialog.Root>
       <Dialog.Trigger
-        className="fixed bottom-6 right-6 z-40 gap-2 text-primary-foreground max-[480px]:bottom-4 max-[480px]:right-4"
+        aria-label="Read a note from the creator"
+        className={`${buttonVariants({ size: "icon" })} fixed bottom-6 right-6 z-40 size-12 rounded-full text-primary-foreground max-[480px]:bottom-4 max-[480px]:right-4`}
       >
-        <Button className="rounded-full size-12">
-          <NotebookPen aria-hidden="true" className="size-5" />
-        </Button>
+        <NotebookPen aria-hidden="true" className="size-5" />
       </Dialog.Trigger>
 
       <Dialog.Portal>
