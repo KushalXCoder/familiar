@@ -7,15 +7,14 @@ import {
   Headphones,
   Languages,
   MapPin,
-  MessageCircle,
   Play,
   Volume2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
-import { Logo } from "@/components/logo";
 import { HeroVideoFrame } from "@/components/hero-video-frame";
 import { CreatorNote } from "@/components/creator-note";
+import { SiteFooter } from "@/components/site-footer";
 
 const experiences = [
   {
@@ -444,89 +443,8 @@ export default function Home() {
           </a>
         </section> */}
       </main>
-      <footer className="overflow-hidden">
-        <div className="mx-auto w-[min(calc(100%-48px),1200px)]">
-          <div className="grid justify-items-center gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-20">
-            <div className="flex max-w-[280px] flex-col">
-              <a
-                href="#top"
-                className="inline-flex items-center gap-2 text-foreground"
-              >
-                <Logo size={32} />
-                <span className="text-xl font-semibold tracking-tight">
-                  Familiar
-                </span>
-              </a>
-              <p className="mt-4 text-sm leading-6 text-on-surface-variant">
-                A little more context for the places and moments ahead.
-              </p>
-              <p className="mt-5 font-mono text-xs font-medium text-secondary">
-                Powered by Sarvam AI
-              </p>
-            </div>
-            <FooterGroup
-              title="Explore"
-              links={[
-                ["Experiences", "#experiences"],
-                ["How it works", "#how-it-works"],
-                ["Our approach", "#showcase"],
-              ]}
-            />
-            <FooterGroup
-              title="For organizations"
-              links={[
-                ["Familiar Studio", "#studio-preview"],
-                ["Create an experience", "#organizations"],
-              ]}
-            />
-            <FooterGroup
-              title="On your terms"
-              links={[
-                ["Sensory settings", "#sensory-control"],
-                ["Captions & replay", "#sensory-control"],
-                ["Back to the top", "#top"],
-              ]}
-            />
-          </div>
-
-          {/* <div className="flex flex-col gap-2 border-t border-outline-variant/60 py-5 text-xs text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 Familiar</span>
-            <span>Made for moving through the world at your own pace.</span>
-          </div> */}
-          <div
-            aria-hidden="true"
-            className="-mb-[2.5vw] mt-10 animate-wordmark-drift select-none overflow-hidden whitespace-nowrap bg-[linear-gradient(90deg,#91ad94_0%,#afc4b0_25%,#91ad94_50%,#afc4b0_75%,#91ad94_100%)] bg-[length:200%_100%] bg-clip-text text-center text-[clamp(7rem,23vw,22rem)] font-semibold leading-[.72] tracking-[-.095em] text-transparent motion-reduce:animate-none"
-          >
-            Familiar
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CreatorNote />
     </div>
-  );
-}
-
-function FooterGroup({
-  title,
-  links,
-}: {
-  title: string;
-  links: [string, string][];
-}) {
-  return (
-    <nav aria-label={title} className="flex flex-col gap-3">
-      <h3 className="mb-1 font-mono text-xs font-medium text-primary">
-        {title}
-      </h3>
-      {links.map(([label, href]) => (
-        <a
-          key={`${label}-${href}`}
-          href={href}
-          className="text-sm text-gray-600 transition-colors hover:text-primary"
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
   );
 }
